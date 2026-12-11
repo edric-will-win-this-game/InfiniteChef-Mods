@@ -59,3 +59,58 @@ addTool("red_dyer", {
     shape:"liquid",
     spin: true
 })
+
+(() => {
+  // 1. Generates all 3-character alphanumeric combinations (0-9, a-z)
+  function getAll3CharAlphanumeric() {
+    const chars = "0123456789abcdefghijklmnopqrstuvwxyz";
+    const combinations = [];
+
+    for (let i = 0; i < chars.length; i++) {
+      for (let j = 0; j < chars.length; j++) {
+        for (let k = 0; k < chars.length; k++) {
+          combinations.push(chars[i] + chars[j] + chars[k]);
+        }
+      }
+    }
+
+    return combinations.join("");
+  }
+
+  // 2. Define the "Mega" ingredient (adapt properties to your game's schema)
+  const megaIngredient = {
+    id: "mega",
+    name: "Mega",
+    type: "ingredient"
+  };
+
+  // Register into the game's global ingredient list/object if it exists
+  window.ingredients = window.ingredients || [];
+  window.ingredients.push(megaIngredient);
+
+  // 3. Hook into the Submit button click
+  function bindSubmitHandler() {
+    // Matches a submit button by ID, type, or button text
+    const submitBtn =
+      document.querySelector('#submit, button[type="submit"], input[type="submit"]') ||
+      Array.from(document.querySelectorAll("button")).find(
+        (btn) => btn.textContent.trim().toLowerCase() === "submit"
+      );
+
+    if (!submitBtn) {
+      console.warn("[Mega Mod] Submit button not found yet.");
+      return;
+    }
+
+    submitBtn.addEventListener("click", () => {
+      megaIngredient.name = getAll3CharAlphanumeric();
+      console.log("[Mega Mod] Updated Mega name length:", megaIngredient.name.length);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindSubmitHandler);
+  } else {
+    bindSubmitHandler();
+  }
+})();
