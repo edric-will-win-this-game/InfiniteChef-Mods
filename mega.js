@@ -59,3 +59,52 @@ addTool("red_dyer", {
     shape:"liquid",
     spin: true
 })
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mega Ingredient Mod</title>
+</head>
+<body>
+  <button id="submit-btn">Submit</button>
+  <div id="status"></div>
+
+  <script>
+    // Generates every 3-character alphanumeric combination (0-9, a-z)
+    function generateAll3CharAlphanumeric() {
+      const chars = "0123456789abcdefghijklmnopqrstuvwxyz";
+      const result = [];
+      for (let i = 0; i < chars.length; i++) {
+        for (let j = 0; j < chars.length; j++) {
+          for (let k = 0; k < chars.length; k++) {
+            result.push(chars[i] + chars[j] + chars[k]);
+          }
+        }
+      }
+      return result.join("");
+    }
+
+    // Example game ingredient registry
+    const gameIngredients = [];
+
+    document.getElementById("submit-btn").addEventListener("click", () => {
+      const megaCombinedName = generateAll3CharAlphanumeric();
+
+      const megaIngredient = {
+        id: "mega",
+        baseLabel: "Mega",
+        name: megaCombinedName
+      };
+
+      gameIngredients.push(megaIngredient);
+
+      document.getElementById("status").textContent = 
+        `Added ingredient! Name length: ${megaIngredient.name.length} characters. Starts with: "${megaIngredient.name.slice(0, 15)}..."`;
+      
+      console.log("Added Ingredient:", megaIngredient);
+    });
+  </script>
+</body>
+</html>
